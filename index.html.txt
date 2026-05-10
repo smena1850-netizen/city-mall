@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سيتي مول | City Mall</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">سيتي مول</div>
+    <ul class="nav-links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#stores">المتاجر</a></li>
+      <li><a href="#offers">العروض</a></li>
+      <li><a href="#map">خريطة المول</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+    <div class="cart"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>مرحبا بك في <span>سيتي مول</span></h1>
+      <p>أكبر وأحدث مول في المدينة • أكثر من 200 متجر وعلامة تجارية</p>
+      <button onclick="document.getElementById('offers').scrollIntoView({behavior: 'smooth'})">شاهد العروض</button>
+    </div>
+  </section>
+
+  <!-- Stores -->
+  <section id="stores" class="section">
+    <h2>متاجرنا</h2>
+    <div class="stores-grid" id="stores-grid"></div>
+  </section>
+
+  <!-- Offers -->
+  <section id="offers" class="section offers">
+    <h2>عروض اليوم الخاصة</h2>
+    <div class="offers-grid" id="offers-grid"></div>
+  </section>
+
+  <!-- Map -->
+  <section id="map" class="section">
+    <h2>خريطة المول</h2>
+    <div class="map-placeholder">
+      <img src="https://via.placeholder.com/1200x500/222/fff?text=خريطة+المول+(Floor+Plan)" alt="خريطة المول">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <h2>اتصل بنا</h2>
+    <form id="contact-form">
+      <input type="text" placeholder="الاسم" required>
+      <input type="email" placeholder="الإيميل" required>
+      <textarea placeholder="رسالتك" required></textarea>
+      <button type="submit">إرسال</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 سيتي مول - جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+// بيانات المتاجر
+const stores = [
+  {name: "زارا", category: "ملابس", img: "https://source.unsplash.com/random/300x200/?zara"},
+  {name: "أبل ستور", category: "إلكترونيات", img: "https://source.unsplash.com/random/300x200/?apple"},
+  {name: "ماكدونالدز", category: "مطاعم", img: "https://source.unsplash.com/random/300x200/?mcdonalds"},
+  {name: "إتش أند إم", category: "ملابس", img: "https://source.unsplash.com/random/300x200/?fashion"},
+];
+
+const offers = [
+  {name: "تخفيض 50% على جميع الملابس", store: "زارا", price: "من 99 ريال"},
+  {name: "آيفون 16 برو - عرض خاص", store: "أبل", price: "3999 ريال"},
+  {name: "وجبة كومبو + مشروب مجاني", store: "ماكدونالدز", price: "35 ريال"},
+];
+
+// تحميل المتاجر
+function loadStores() {
+  const container = document.getElementById('stores-grid');
+  stores.forEach(store => {
+    container.innerHTML += 
+      <div class="store-card">
+        <img src="\( {store.img}" alt=" \){store.name}">
+        <div class="card-content">
+          <h3>${store.name}</h3>
+          <p>${store.category}</p>
+        </div>
+      </div>
+    ;
+  });
+}
+
+// تحميل العروض
+function loadOffers() {
+  const container = document.getElementById('offers-grid');
+  offers.forEach(offer => {
+    container.innerHTML += 
+      <div class="offer-card">
+        <img src="https://source.unsplash.com/random/300x200/?sale" alt="offer">
+        <div class="card-content">
+          <h3>${offer.name}</h3>
+          <p>${offer.store}</p>
+          <p><strong>${offer.price}</strong></p>
+          <button class="add-to-cart" onclick="addToCart()">أضف للسلة</button>
+        </div>
+      </div>
+    ;
+  });
+}
+
+// سلة التسوق
+let cartCount = 0;
+function addToCart() {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  alert('تمت إضافة المنتج للسلة ✅');
+}
+
+// نموذج الاتصال
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
+  this.reset();
+});
+
+// تشغيل الكل
+window.onload = () => {
+  loadStores();
+  loadOffers();
+};
